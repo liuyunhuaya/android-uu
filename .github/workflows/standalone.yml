@@ -19,9 +19,9 @@ on:
         required: false
         default: ''
       apk_url:
-        description: '官方 UU远程 APK 下载地址（留空用默认地址）'
+        description: '官方 UU远程 APK 下载地址（默认固定 4.50.0：模块结构特征在 4.51.0 上失配）'
         required: false
-        default: 'https://api.nrd.nie.163.com/api/v1/release/dl/2?channel=gwqd'
+        default: 'https://a56.gdl.netease.com/uuyc_4.50.0.apk'
       remove_startup_notice:
         description: '去掉启动「使用须知」弹窗（默认关 = 原样，不改源码）'
         type: boolean
@@ -39,7 +39,9 @@ permissions:
   contents: read
 
 env:
-  DEFAULT_APK_URL: 'https://api.nrd.nie.163.com/api/v1/release/dl/2?channel=gwqd'
+  # 固定 4.50.0：上游模块（bd33db8）的结构特征按 4.50.0 验证，
+  # 官方「取最新」接口现在返回 4.51.0，会因 R8 结构变化导致 Discover 扫描未命中。
+  DEFAULT_APK_URL: 'https://a56.gdl.netease.com/uuyc_4.50.0.apk'
 
 jobs:
   build:

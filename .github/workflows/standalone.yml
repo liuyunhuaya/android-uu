@@ -27,9 +27,9 @@ on:
         type: boolean
         default: true
       remove_unlock_toast:
-        description: '去掉「会员已解锁」Toast'
+        description: '去掉「会员已解锁」Toast（关掉可作对照：能弹说明 hook 装上了）'
         type: boolean
-        default: true
+        default: false
       sig_bypass_level:
         description: 'LSPatch 签名伪装等级（2 = pm+openat，推荐；0 = 无伪装）'
         required: false
@@ -176,7 +176,12 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$MODULE_APK"
           scripts/patch-standalone.sh work/uuyc.apk "$MODULE_APK" dist
           PATCHED=$(ls dist/*-lspatched.apk | head -1)
-          mv "$PATCHED" "dist/uuyc-${{ steps.appver.outputs.name }}-enhanced-${{ steps.ver.outputs.name }}-nopopup.apk"
+          if [ "${{ inputs.remove_unlock_toast }}" = "true" ]; then
+            SUFFIX="nopopup"
+          else
+            SUFFIX="dialogfree"
+          fi
+          mv "$PATCHED" "dist/uuyc-${{ steps.appver.outputs.name }}-enhanced-${{ steps.ver.outputs.name }}-${SUFFIX}.apk"
           ls -l dist
           sha256sum dist/*.apk | tee dist/SHA256SUMS.txt
 

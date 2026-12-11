@@ -23,11 +23,11 @@ on:
         required: false
         default: 'https://api.nrd.nie.163.com/api/v1/release/dl/2?channel=gwqd'
       remove_startup_notice:
-        description: '去掉启动「使用须知」弹窗'
+        description: '去掉启动「使用须知」弹窗（默认关 = 原样，不改源码）'
         type: boolean
-        default: true
+        default: false
       remove_unlock_toast:
-        description: '去掉「会员已解锁」Toast（关掉可作对照：能弹说明 hook 装上了）'
+        description: '去掉「会员已解锁」Toast（默认关 = 原样，不改源码）'
         type: boolean
         default: false
       sig_bypass_level:
@@ -176,7 +176,9 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$MODULE_APK"
           scripts/patch-standalone.sh work/uuyc.apk "$MODULE_APK" dist
           PATCHED=$(ls dist/*-lspatched.apk | head -1)
-          if [ "${{ inputs.remove_unlock_toast }}" = "true" ]; then
+          if [ "${{ inputs.remove_startup_notice }}" != "true" ] && [ "${{ inputs.remove_unlock_toast }}" != "true" ]; then
+            SUFFIX="pristine"
+          elif [ "${{ inputs.remove_unlock_toast }}" = "true" ]; then
             SUFFIX="nopopup"
           else
             SUFFIX="dialogfree"
